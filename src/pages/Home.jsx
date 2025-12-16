@@ -10,7 +10,9 @@ function Home() {
   const { userAnimeMap, updateAnime } = useUserAnime();
   const [topAnime, setTopAnime] = useState([]);
   const [animeList, setAnimeList] = useState([]);
+  const [allAnime, setAllAnime] = useState([]); // Store all anime before filtering
   const [search, setSearch] = useState('');
+  const [selectedGenre, setSelectedGenre] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [selectedAnime, setSelectedAnime] = useState(null);
@@ -22,7 +24,9 @@ function Home() {
     try {
       const data = await fetchTrending();
       setTopAnime(data.slice(0, 5));
+      setAllAnime(data);
       setAnimeList(data);
+      setSelectedGenre(''); // Reset genre filter when loading new data
     } catch (err) {
       setError('Failed to load trending anime.');
       console.error(err);
@@ -46,7 +50,9 @@ function Home() {
     setError('');
     try {
       const results = await searchAnime(trimmed);
+      setAllAnime(results);
       setAnimeList(results);
+      setSelectedGenre(''); // Reset genre filter when searching
     } catch (err) {
       setError('Failed to search anime.');
       console.error(err);
@@ -54,6 +60,36 @@ function Home() {
       setLoading(false);
     }
   };
+
+  // Extract unique genres from anime list
+  const getUniqueGenres = () => {
+    const genreMap = new Map();
+    allAnime.forEach((anime) => {
+      const genres = anime?.genres || [];
+      genres.forEach((genre) => {
+        if (genre?.name && !genreMap.has(genre.name)) {
+          genreMap.set(genre.name, genre);
+        }
+      });
+    });
+    return Array.from(genreMap.values()).sort((a, b) => 
+      a.name.localeCompare(b.name)
+    );
+  };
+
+  // Filter anime by selected genre
+  useEffect(() => {
+    if (!selectedGenre) {
+      setAnimeList(allAnime);
+      return;
+    }
+
+    const filtered = allAnime.filter((anime) => {
+      const genres = anime?.genres || [];
+      return genres.some((genre) => genre.name === selectedGenre);
+    });
+    setAnimeList(filtered);
+  }, [selectedGenre, allAnime]);
 
   const handleCardClick = (anime) => {
     setSelectedAnime(anime);
@@ -73,14 +109,33 @@ function Home() {
           <div className="main-head">
             <MainNav />
 
-            <form className="search-box" onSubmit={handleSearch}>
-              <input
-                type="search"
-                placeholder="Search for Anime"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </form>
+            <div className="filters-container">
+              <form className="search-box" onSubmit={handleSearch}>
+                <input
+                  type="search"
+                  placeholder="Search for Anime"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </form>
+
+              <div className="genre-filter">
+                <label htmlFor="genre-select">Filter by Genre:</label>
+                <select
+                  id="genre-select"
+                  value={selectedGenre}
+                  onChange={(e) => setSelectedGenre(e.target.value)}
+                  className="genre-select"
+                >
+                  <option value="">All Genres</option>
+                  {getUniqueGenres().map((genre) => (
+                    <option key={genre.mal_id || genre.name} value={genre.name}>
+                      {genre.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
           </div>
 
           <div className="anime-list">
