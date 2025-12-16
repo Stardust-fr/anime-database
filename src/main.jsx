@@ -1,14 +1,16 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './css/main.css';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
-import Home from './pages/Home.jsx';
+import { UserAnimeProvider } from './context/UserAnimeContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <App/>
+      <UserAnimeProvider>
+        <App />
+      </UserAnimeProvider>
     </BrowserRouter>
   </StrictMode>
 );

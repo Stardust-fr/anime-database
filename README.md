@@ -1,16 +1,43 @@
-# React + Vite
+# Anime Database (React + Express + MongoDB)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Single-user anime browser backed by the Jikan API with saved lists (watchlist, watched, favourites) stored in MongoDB.
 
-Currently, two official plugins are available:
+## Prerequisites
+- Node.js 18+
+- MongoDB running locally or in the cloud
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Setup
+1) Install dependencies
+```bash
+npm install
+```
 
-## React Compiler
+2) Backend env (`.env` in project root)
+```
+MONGODB_URI=mongodb://127.0.0.1:27017/anime-db
+PORT=5000
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3) Frontend env (`.env` or `.env.local`)
+```
+VITE_API_URL=http://localhost:5000/api
+```
 
-## Expanding the ESLint configuration
+## Run
+- Backend only: `npm run server` (requires Mongo)
+- Frontend only (Vite dev server): `npm run dev`
+- Both together: `npm run dev:full` (uses concurrently; ensure Mongo is running)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Frontend dev server runs on port 5173 by default and proxies requests to the backend URL you set in `VITE_API_URL`.
+
+If Mongo/back-end is down, search and trending will fall back directly to Jikan, but list actions (watchlist/watched/favourites) need the backend + Mongo running.
+
+## API (backend)
+- `GET /api/trending` – current/trending anime from Jikan (homepage default)
+- `GET /api/search?q=` – search Jikan
+- `GET /api/user-anime?filter=favourites|watchlist|watched` – list saved items
+- `PUT /api/user-anime/:malId` – upsert/toggle list membership, body: `{ anime, inWatchlist, watched, favourite }`
+
+## Notes
+- Data is stored in the `user_anime` collection (one doc per `mal_id`).
+- No auth; single default user.
