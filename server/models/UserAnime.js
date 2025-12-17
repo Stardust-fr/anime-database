@@ -2,7 +2,8 @@ import mongoose from 'mongoose';
 
 const UserAnimeSchema = new mongoose.Schema(
   {
-    mal_id: { type: Number, required: true, unique: true },
+    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    mal_id: { type: Number, required: true },
     anime: { type: mongoose.Schema.Types.Mixed, required: true },
     inWatchlist: { type: Boolean, default: false },
     watched: { type: Boolean, default: false },
@@ -14,6 +15,14 @@ const UserAnimeSchema = new mongoose.Schema(
     versionKey: false,
   }
 );
+
+// Compound index to ensure unique mal_id per user
+UserAnimeSchema.index({ user: 1, mal_id: 1 }, { unique: true });
+
+// Drop old mal_id unique index if it exists (migration)
+UserAnimeSchema.on('index', function() {
+  // This will be handled in the migration script or on model init
+});
 
 // Pre-save hook: updates `updatedAt` before saving
 UserAnimeSchema.pre('save', function () {
@@ -32,6 +41,7 @@ UserAnimeSchema.set('runSettersOnQuery', true);
 const UserAnime = mongoose.model('UserAnime', UserAnimeSchema);
 
 export default UserAnime;
+
 
 
 

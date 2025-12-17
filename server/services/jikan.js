@@ -11,13 +11,17 @@ async function callJikan(path, params = '') {
   return data?.data || [];
 }
 
-export async function fetchTrending(limit = 12) {
-  return callJikan('/top/anime', `filter=bypopularity&limit=${limit}`);
+export async function fetchTrending(limit = 25, page = 1) {
+  return callJikan('/top/anime', `filter=bypopularity&limit=${limit}&page=${page}`);
 }
 
-export async function searchAnime(query, limit = 18) {
+export async function searchAnime(query, limit = 25, page = 1) {
   const encoded = encodeURIComponent(query);
-  return callJikan('/anime', `q=${encoded}&limit=${limit}`);
+  return callJikan('/anime', `q=${encoded}&limit=${limit}&page=${page}`);
+}
+
+export async function fetchAnimeByGenre(genreId, limit = 25, page = 1) {
+  return callJikan('/anime', `genres=${genreId}&limit=${limit}&page=${page}`);
 }
 
 export async function fetchAnimeById(malId) {

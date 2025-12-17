@@ -3,14 +3,17 @@ import { createRoot } from 'react-dom/client';
 import './css/main.css';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
 import { UserAnimeProvider } from './context/UserAnimeContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <UserAnimeProvider>
-        <App />
-      </UserAnimeProvider>
+      <AuthProvider>
+        <UserAnimeProvider>
+          <App />
+        </UserAnimeProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>
 );

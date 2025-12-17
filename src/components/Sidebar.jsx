@@ -1,6 +1,13 @@
 import React from 'react'
 
-function Sidebar({topAnime}) {
+function Sidebar({topAnime, onAnimeClick}) {
+  const handleClick = (e, anime) => {
+    e.preventDefault();
+    if (onAnimeClick) {
+      onAnimeClick(anime);
+    }
+  };
+
   return (
     <aside>
         <nav>
@@ -8,10 +15,10 @@ function Sidebar({topAnime}) {
             {topAnime.map(anime=>{
                 return(
                     <a 
-                        href={anime.url} 
-                        target="_blank" 
+                        href="#" 
+                        onClick={(e) => handleClick(e, anime)}
                         key={anime.mal_id}
-                        rel="noreferrer">
+                        className="sidebar-anime-link">
                         {anime.title}
                     </a>
                 )

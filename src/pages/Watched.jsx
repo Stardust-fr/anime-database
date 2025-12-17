@@ -14,6 +14,7 @@ function Watched() {
   }, [refreshUserAnime]);
 
   const watchedList = Object.values(userAnimeMap).filter((item) => item.watched);
+  const totalWatched = watchedList.length;
 
   const handleCardClick = (anime) => {
     setSelectedAnime(anime);
@@ -31,7 +32,12 @@ function Watched() {
         <main>
           <div className="main-head">
             <MainNav />
-            <h2>Watched</h2>
+            <div className="page-header">
+              <h2>Watched</h2>
+              {totalWatched > 0 && (
+                <span className="count-badge">Total: {totalWatched}</span>
+              )}
+            </div>
           </div>
           <div className="anime-list">
             {watchedList.length === 0 ? (
