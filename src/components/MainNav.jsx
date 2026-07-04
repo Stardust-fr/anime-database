@@ -12,7 +12,7 @@ function MainNav() {
   };
 
   return (
-    <nav className="main-navbar">
+    <nav className="main-navbar" aria-label="Primary navigation">
       <NavLink to="/" end>Home</NavLink>
       <NavLink to="/favourites">Favourites</NavLink>
       <NavLink to="/watchlist">Watchlist</NavLink>
@@ -20,7 +20,7 @@ function MainNav() {
       {user && (
         <div className="navbar-user">
           <span className="navbar-username">{user.username}</span>
-          <button className="navbar-logout" onClick={handleLogout}>
+          <button type="button" className="navbar-logout" onClick={handleLogout}>
             Logout
           </button>
         </div>

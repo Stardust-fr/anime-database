@@ -5,6 +5,43 @@
   font-family: sans-serif;
 }
 
+:root {
+  --page-bg: #f5f1ea;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-solid: #ffffff;
+  --ink: #222222;
+  --muted: #6f6f6f;
+  --border: rgba(49, 49, 49, 0.12);
+  --shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  --nav-offset: 16px;
+  --nav-height: 76px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.88), transparent 36%),
+    linear-gradient(180deg, #faf7f1 0%, var(--page-bg) 100%);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
 header {
   padding-top: 50px;
   padding-bottom: 50px;
@@ -21,11 +58,18 @@ header h1 strong {
 
 .content-wrap {
   display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
 }
 .content-wrap aside {
   flex: 1 1 250px;
   max-width: 250px;
   padding-right: 16px;
+  position: sticky;
+  top: calc(var(--nav-height) + 32px);
 }
 .content-wrap aside nav {
   padding-left: 16px;
@@ -58,7 +102,8 @@ header h1 strong {
 }
 .content-wrap main {
   flex: 1 1 0%;
-  padding: 0px 16px;
+  min-width: 0;
+  padding: calc(var(--nav-height) + 24px) 16px 0;
 }
 .content-wrap main .main-head {
   display: flex;
@@ -71,8 +116,19 @@ header h1 strong {
   display: flex;
   gap: 12px;
   flex-shrink: 0;
-  order: 1;
-  margin-right: auto;
+  align-items: center;
+  flex-wrap: wrap;
+  position: fixed;
+  top: var(--nav-offset);
+  left: var(--nav-offset);
+  right: var(--nav-offset);
+  z-index: 1000;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
 }
 .content-wrap main .main-head h2 {
   order: 2;
@@ -92,15 +148,43 @@ header h1 strong {
 .content-wrap main .main-head .main-navbar a {
   color: #313131;
   text-decoration: none;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: #eee;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(238, 238, 238, 0.9);
   font-weight: 600;
   transition: 0.2s ease;
 }
 .content-wrap main .main-head .main-navbar a:hover {
   background: #313131;
   color: #fff;
+}
+.content-wrap main .main-head .main-navbar a.active {
+  background: #313131;
+  color: #fff;
+}
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.navbar-username {
+  color: #313131;
+  font-weight: 700;
+}
+.navbar-logout {
+  border: none;
+  background: #313131;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+.navbar-logout:hover {
+  background: #4a4a4a;
 }
 .content-wrap main .main-head .search-box {
   display: flex;
@@ -119,7 +203,7 @@ header h1 strong {
   max-width: 400px;
   padding: 16px;
   border-radius: 999px;
-  background-color: #EEE;
+  background-color: rgba(238, 238, 238, 0.92);
   transition: 0.4s;
 }
 .content-wrap main .main-head .search-box input ::-moz-placeholder {
@@ -153,7 +237,7 @@ header h1 strong {
 }
 .content-wrap main .main-head .genre-filter .genre-select {
   appearance: none;
-  background: #EEE;
+  background: rgba(238, 238, 238, 0.92);
   border: none;
   outline: none;
   padding: 12px 16px;
@@ -319,11 +403,10 @@ header h1 strong {
 }
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+  width: auto;
+  height: auto;
+  min-height: 100dvh;
 
   background: rgba(0, 0, 0, 0.6);
 
@@ -397,6 +480,124 @@ header h1 strong {
   background: #e74c3c;
   border-color: #e74c3c;
   color: #fff;
+}
+
+@media (max-width: 960px) {
+  .content-wrap {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .content-wrap aside {
+    position: static;
+    max-width: none;
+    width: 100%;
+    padding-right: 0;
+  }
+
+  .content-wrap aside nav {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .content-wrap main {
+    padding-top: calc(var(--nav-height) + 48px);
+  }
+
+  .content-wrap main .main-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .content-wrap main .main-head h2,
+  .content-wrap main .main-head .page-header {
+    margin-left: 0;
+  }
+
+  .content-wrap main .main-head .filters-container {
+    width: 100%;
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .content-wrap main .main-head .search-box,
+  .content-wrap main .main-head .genre-filter {
+    width: 100%;
+  }
+
+  .content-wrap main .main-head .search-box input,
+  .content-wrap main .main-head .genre-filter .genre-select {
+    max-width: none;
+    width: 100%;
+  }
+
+  .content-wrap main .anime-list .anime-card {
+    flex: 1 1 50%;
+    max-width: 50%;
+  }
+}
+
+@media (max-width: 680px) {
+  .content-wrap {
+    padding: 0 12px 20px;
+  }
+
+  .content-wrap main {
+    padding-top: calc(var(--nav-height) + 60px);
+  }
+
+  .content-wrap main .main-head .main-navbar {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    gap: 8px;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .content-wrap main .main-head .main-navbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .content-wrap main .main-head .main-navbar a {
+    white-space: nowrap;
+  }
+
+  .navbar-user {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+
+  .content-wrap main .anime-list {
+    margin-top: 24px;
+  }
+
+  .content-wrap main .anime-list .anime-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .content-wrap main .anime-list .anime-card figure img,
+  .content-wrap main .anime-list .anime-card figure .image-placeholder {
+    height: 280px;
+  }
+
+  .modal-content {
+    width: calc(100% - 24px);
+    max-height: 88vh;
+    padding: 16px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
 }
 
 /* Auth Pages */
